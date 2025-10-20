@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power4</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+  <title>Power4 Web - Accueil</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>🟡 Power4 🔴</h1>
+  <form action="/play" method="POST">
+    <label>Joueur 1 :</label>
+    <input type="text" name="player1" required><br>
+
+    <label>Joueur 2 :</label>
+    <input type="text" name="player2" required><br>
+
+    <p>Choisissez la difficulté :</p>
+    <input type="radio" name="difficulty" value="easy" checked> Facile (6x7)
+    <input type="radio" name="difficulty" value="normal"> Normal (6x9)
+    <input type="radio" name="difficulty" value="hard"> Difficile (7x8)
+
+    <br><br>
+    <button type="submit">GO</button>
+  </form>
+   <a href="/play"></a> 
+</body>
+</html>

@@ -1,0 +1,135 @@
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2 {
+  color: #ffcc00;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+button {
+  background-color: #ffcc00;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #ffd633;
+}
+
+form {
+  margin: 20px auto;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* === PAGE D’ACCUEIL (index.html) === */
+input[type="text"] {
+  width: 80%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px 0;
+}
+
+input[type="radio"] {
+  margin: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* === PAGE DU JEU (game.html) === */
+table {
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+td {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 5px;
+  background-color: #333;
+  border: 3px solid #222;
+  transition: background-color 0.3s;
+}
+
+
+.red {
+  background-color: #e63946;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.yellow {
+  background-color: #ffcc00;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.empty {
+  background-color: #444;
+}
+
+
+td:hover {
+  background-color: #666;
+}
+
+
+select {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px;
+}
+
+
+.win-page, .lose-page {
+  margin-top: 100px;
+}
+
+.win-page h1 {
+  color: #00ff66;
+}
+
+.lose-page h1 {
+  color: #ff3333;
+}
+
+
+@keyframes drop {
+  0% { transform: translateY(-100px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+td.red, td.yellow {
+  animation: drop 0.3s ease-in-out;
+}
+
+
+.inverse-mode td {
+  transform: rotate(180deg);
+  transition: transform 0.5s ease-in-out;
+}
+
+.inverse-mode {
+  background: linear-gradient(135deg, #004466, #000);
+}
+

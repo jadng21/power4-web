@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Power4 Web - GAME</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Power4 Web</h1>
+
+<div class="players">
+  <div class="player">
+    <div class="dot" style="background-color: {{.Player1.Color}};"></div>
+    <div>{{.Player1.Name}}</div>
+  </div>
+  <div class="player">
+    <div class="dot" style="background-color: {{.Player2.Color}};"></div>
+    <div>{{.Player2.Name}}</div>
+  </div>
+</div>
+
+
+{{if eq .Game.Winner 0}}
+  <h2>Tour de :
+    {{if eq .Game.CurrentPlayer 1}}
+      {{.Player1.Name}}
+    {{else}}
+      {{.Player2.Name}}
+    {{end}}
+  </h2>
+{{else}}
+  <h2>🎉 Game Over —
+    {{if eq .Game.Winner 1}}
+      {{.Player1.Name}}
+    {{else if eq .Game.Winner 2}}
+      {{.Player2.Name}}
+    {{else}}
+      Match nul
+    {{end}}
+    a gagné !
+  </h2>
+{{end}}
+
+
+<div class="board">
+  {{range .Game.Board}}
+    <div class="row">
+      {{range .}}
+        {{if eq . 1}}
+          <div class="cell" style="background-color: {{$.Player1.Color}};"></div>
+        {{else if eq . 2}}
+          <div class="cell" style="background-color: {{$.Player2.Color}};"></div>
+        {{else}}
+          <div class="cell"></div>
+        {{end}}
+      {{end}}
+    </div>
+  {{end}}
+</div>
+
+
+{{if eq .Game.Winner 0}}
+  <form action="/play" method="POST" class="controls">
+    <label for="column">Choisis une colonne :</label>
+    <select name="column" id="column">
+      {{range .Columns}}
+        <option value="{{.}}">{{.}}</option>
+      {{end}}
+    </select>
+    <button type="submit">Jouer</button>
+  </form>
+{{end}}
+
+<form action="/rematch" method="POST">
+  <button type="submit">Revanche</button>
+</form>
+
+<p><a href="/">Retour au menu principal</a></p>
+
+</body>
+</html>
